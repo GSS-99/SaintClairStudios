@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series - Lost In / Saint Clair studios </title>
+    <style>
+        /* 1.Brand Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #000;
+            background-color: #fff;
+        }
+
+        /* 2. Sticky Left Navigation Sidebar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        .logo h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+            line-height: 0.8;
+            cursor: pointer;
+        }
+        nav ul {
+            list-style: none;
+            margin-top: 50px;
+        }
+        nav ul li {
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 3. Fluid Grid Main Content */
+        main {
+            margin-left: 250px; /* Leaves space for the sticky sidebar */
+            padding: 30px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 Columns by default */
+            gap: 10px;
+        }
+
+        /* 4. Grid Classes */
+        .product-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .product-item.wide {
+            grid-column: span 2;
+        }
+
+        /* 5. Product Card Formatting */
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .image-container {
+            width: 100%;
+            aspect-ratio: 2 / 3; 
+            overflow: hidden;
+            background-color: #f4f4f4;
+            margin-bottom: 8px;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+        .image-container img:hover {
+            opacity: 0.8;
+        }
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+        }
+        .price {
+            color: #5c0c0c;
+        }
+
+        /* 6. Responsive Layout Adjustments */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-item.large, .product-item.wide { grid-column: span 1; grid-row: span 1; }
+        }
+        @media (max-width: 768px) {
+            header { position: relative; width: 100%; height: auto; padding: 20px; }
+            main { margin-left: 0; padding: 20px; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Sidebar -->
+    <header>
+        <div class="logo">
+            <h1>series</h1>
+                <br></br>
+            <h2>"Lost In" - 2024 </h2>
+        <nav>
+            <ul>  
+                <li>Buy a Poster</li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+    
+        <div class="product-grid">
+            <!-- Item 1 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="./src//Lost in GREY.JPG" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"Lost in grey" - sold out</span>
+                </div>
+            </div>
+
+             <!-- Item 2 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="./src/Lost in RED.JPG" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"lost in red" - sold out</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="./src/Lost in TURQUOISE .JPG" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"lost in turquoise" - sold out</span>
+                </div>
+            </div>
+            
+        </div>
+        <nav>
+        <ul>
+            <li>Home</li>
+           <li>About</li>               
+        </ul>
+    </nav>
+     <div class="footer-links">
+     <p>© saint clair studios 2026 </p>
+    </div>
+    </main>
+
+</body>
+</html>
