@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About / Saint Clair Studios </title>
+    <title>Series - Lost In Colors / Saint Clair Studios </title>
     <style>
         /* 1.Brand Typography */
         * {
@@ -38,6 +38,7 @@
             letter-spacing: -4px;
             text-transform: uppercase;
             line-height: 0.8;
+            cursor: pointer;
         }
         nav ul {
             list-style: none;
@@ -49,7 +50,8 @@
             font-weight: bold;
             cursor: pointer;
         }
-         a {
+
+        a{
             text-decoration: none;
             color: #000;
         }
@@ -79,6 +81,7 @@
             display: flex;
             flex-direction: column;
             margin-bottom: 20px;
+            cursor: pointer;
         }
         .image-container {
             width: 100%;
@@ -93,7 +96,9 @@
             object-fit: cover;
             transition: opacity 0.3s ease;
         }
-    
+        .image-container img:hover {
+            opacity: 0.8;
+        }
         .product-info {
             display: flex;
             justify-content: space-between;
@@ -119,52 +124,53 @@
     <!-- Sticky Sidebar -->
     <header>
         <div class="logo">
-            <h1>About</h1>
+            <h1>series</h1>
                 <br></br>
-            <p>Alexander Saint Clair Slatte's multicultural background shaped his own point of view.
-                After a childhood between Italy, Costa Rica and Ibiza, the artist's family settled down in Denmark.
-            </p><br>
-                Behind the inspiration of his art you can find love for fashion, natural understanding for home design 
-                and art galleries as a safe space. <br></br>
-                His work move between figurative and abstract forms. Saint Clair Studios explores color, 
-                gesture and the presence of the human figure. 
-            </p>
+            <h2>"Lost In Colors" - 2023 </h2>
         <nav>
             <ul>  
-                <li><a href="index.html">Home</a></li>
-                <li><a href="commission.html">Make a Commission</a></li>
-                <li><a href="shop.html">Buy a poster</a></li>
-                <br></br>
-                <span class="name">SERIES</span>
-                <br></br>
-                <li><a href="lost-in.html">"Lost in Colors" - 2023</a></li>
-                <li><a href="bodies.html">"Heavenly Bodies" - 2023</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="./about.html">about</a></li>
+                <li><a href="./shop.html">buy a poster</li>
             </ul>
         </nav>
     </header>
     <main>
+    
         <div class="product-grid">
             <!-- Item 1 -->
             <div class="product-item">
                 <div class="image-container">
-                    <img src="./src/Self Portrait.jpg" alt="Product">
+                    <img src="../src//Lost in GREY.JPG" alt="Product">
                 </div>
                 <div class="product-info">
-                    <span >"Me" - Self-portrait. Digital art.</span>
+                    <span >"Lost in grey" - Acrylic paint on paper.</span>
                 </div>
             </div>
-            <!-- Item 2 -->
+
+             <!-- Item 2 -->
             <div class="product-item">
                 <div class="image-container">
-                    <img src="./src/Fragments.jpeg" alt="Product">
+                    <img src="../src/Lost in RED.JPG" alt="Product">
                 </div>
                 <div class="product-info">
-                    <span >"Fragments" - Digital Art.</span>
+                    <span >"lost in red" - Acrylic paint on paper.</span>
                 </div>
             </div>
+
+            <!-- Item 3 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="../src/Lost in TURQUOISE .JPG" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"lost in turquoise" - Acrylic paint on paper.</span>
+                </div>
+            </div>
+            
         </div>
      <div class="footer-links">
-     <p>© SaintClairStudios 2026</p>
+     <p>© saint clair studios 2026 </p>
     </div>
     </main>
 
