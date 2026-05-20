@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Clair Studios </title>
+    <style>
+        /* 1.Brand Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #000;
+            background-color: #fff;
+        }
+
+        /* 2. Sticky Left Navigation Sidebar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        .logo h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+            line-height: 0.8;
+        }
+        nav ul {
+            list-style: none;
+            margin-top: 50px;
+        }
+        nav ul li {
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        /* 3. Fluid Grid Main Content */
+        main {
+            margin-left: 250px; /* Leaves space for the sticky sidebar */
+            padding: 30px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 Columns by default */
+            gap: 10px;
+        }
+
+        /* 4. Grid Classes */
+        .product-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .product-item.wide {
+            grid-column: span 2;
+        }
+
+        /* 5. Product Card Formatting */
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        .image-container {
+            width: 100%;
+            aspect-ratio: 2 / 3; 
+            overflow: hidden;
+            background-color: #f4f4f4;
+            margin-bottom: 8px;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+        }
+        .price {
+            color: #5c0c0c;
+        }
+
+        /* 6. Responsive Layout Adjustments */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-item.large, .product-item.wide { grid-column: span 1; grid-row: span 1; }
+        }
+        @media (max-width: 768px) {
+            header { position: relative; width: 100%; height: auto; padding: 20px; }
+            main { margin-left: 0; padding: 20px; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Sidebar -->
+    <header>
+        <div class="logo">
+            <h1>ONLY FOR YOU</h1>
+        </div>
+        <br>
+    <p>
+    Saint Clair Studios offer an exclusive service
+    that allows you to have a one of one artwork. 
+    Feel free to choose colors, textures or a theme. 
+    </p><br>
+    <p>Please, message us with all the information about your order. We'll answer to 
+        any question you may have regarding size, deadline,
+        shipment...
+    </p><br>
+    <h2>CONTACT</h2>
+    <br>
+    <p>Email: </p>
+        <nav>
+            <ul>  
+                <li><a href="shop.html">Buy a poster</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--Product Grid -->
+    <main>
+        <div class="product-grid">
+            <!-- Item 1 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="./src/Lost in GREY.JPG" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"Lost in grey" - Acrylic paint on paper.</span>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="./src/Manequin.jpg" alt="Product">
+                </div>
+                <div class="product-info">
+                    <span >"Mannequin" - Digital Art.</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links">
+            <p>© SaintClairStudios 2026</p>
+        </div>
+    </main>
+
+</body>
+
+</html>
