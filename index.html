@@ -38,7 +38,6 @@
             letter-spacing: -4px;
             text-transform: uppercase;
             line-height: 0.8;
-            cursor: pointer;
         }
         nav ul {
             list-style: none;
@@ -49,6 +48,11 @@
             text-transform: uppercase;
             font-weight: bold;
             cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: #000;
         }
 
         /* 3. Fluid Grid Main Content */
@@ -76,7 +80,6 @@
             display: flex;
             flex-direction: column;
             margin-bottom: 20px;
-            cursor: pointer;
         }
         .image-container {
             width: 100%;
@@ -91,9 +94,7 @@
             object-fit: cover;
             transition: opacity 0.3s ease;
         }
-        .image-container img:hover {
-            opacity: 0.8;
-        }
+        
         .product-info {
             display: flex;
             justify-content: space-between;
@@ -124,14 +125,14 @@
         </div>
         <nav>
             <ul>  
-                <li>Make a Commission</li>
+                <li><a href="commission.html"></a>Make a Commission</li>
                 <li>Buy a Poster</li>
                 <li>About</li>
                 <br></br>
                 <span class="name">SERIES</span>
                 <br></br>
-                <li>"Lost in" - 2024</li>
-                <li>"Bodies" - 2024</li>
+                <li><a href="lost-in.html">"Lost in" - 2024</a></li>
+                <li><a href="bodies.html">"Bodies" - 2025</a></li>
             </ul>
         </nav>
     </header>
@@ -161,7 +162,7 @@
             
         </div>
         <div class="footer-links">
-            <p>© saint clair studios 2026 </p>
+            <p>© SaintClairStudios 2026</p>
         </div>
     </main>
 
