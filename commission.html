@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission / Saint Clair Studios</title>
+    <style>
+        /* 1.Brand Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #000;
+            background-color: #fff;
+        }
+
+        /* 2. Sticky Left Navigation Sidebar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        .logo h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+            line-height: 0.8;
+        }
+        nav ul {
+            list-style: none;
+            margin-top: 50px;
+        }
+        nav ul li {
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+        }
+         a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        /* 3. Fluid Grid Main Content */
+        main {
+            margin-left: 250px; /* Leaves space for the sticky sidebar */
+            padding: 30px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 Columns by default */
+            gap: 10px;
+        }
+
+        /* 4. Grid Classes */
+        .product-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .product-item.wide {
+            grid-column: span 2;
+        }
+
+        /* 5. Product Card Formatting */
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        .image-container {
+            width: 100%;
+            aspect-ratio: 2 / 3; 
+            overflow: hidden;
+            background-color: #f4f4f4;
+            margin-bottom: 8px;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+    
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+        }
+        .price {
+            color: #5c0c0c;
+        }
+
+        /* 6. Responsive Layout Adjustments */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-item.large, .product-item.wide { grid-column: span 1; grid-row: span 1; }
+        }
+        @media (max-width: 768px) {
+            header { position: relative; width: 100%; height: auto; padding: 20px; }
+            main { margin-left: 0; padding: 20px; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+
+        /* 7. Commission Page */
+        .logo h1 {
+            font-size: 34px; /* "Commission" is too long for 48px in a 250px sidebar */
+            letter-spacing: -3px;
+        }
+        .section {
+            margin-bottom: 50px;
+            max-width: 900px;
+        }
+        .section h2 {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+        }
+        .section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .offer-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .offer {
+            background-color: #f4f4f4;
+            padding: 15px;
+        }
+        .offer h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .offer p {
+            margin-bottom: 8px;
+        }
+        .steps {
+            list-style: none;
+            counter-reset: step;
+        }
+        .steps li {
+            counter-increment: step;
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .steps li::before {
+            content: "0" counter(step);
+            font-weight: bold;
+            color: #5c0c0c;
+        }
+        .terms {
+            list-style: none;
+        }
+        .terms li {
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+        .terms li::before {
+            content: "— ";
+        }
+        /* Placeholder text still to be confirmed by the studio */
+        .tbd {
+            color: #5c0c0c;
+            text-transform: uppercase;
+        }
+        .button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background-color: #000;
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .button:hover {
+            background-color: #5c0c0c;
+        }
+        @media (max-width: 1024px) {
+            .offer-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Sidebar -->
+    <header>
+        <div class="logo">
+            <h1>Commission</h1>
+            <br>
+            <p>Original artwork made for you by Alexander Saint Clair Slatte.
+                A portrait, a figure or a piece in the spirit of an existing series,
+                painted digitally or in oil on canvas.</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Buy a poster</a></li>
+                <li><a href="about.html">About</a></li>
+                <br>
+                <span class="name">SERIES</span>
+                <br><br>
+                <li><a href="lost-in.html">"Lost in" - 2024</a></li>
+                <li><a href="bodies.html">"Bodies" - 2025</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+
+        <!-- What can be ordered -->
+        <div class="section">
+            <h2>What you can order</h2>
+            <div class="offer-list">
+                <div class="offer">
+                    <h3>Digital painting</h3>
+                    <p>A digital piece delivered as a high-resolution file, ready to print.</p>
+                </div>
+                <div class="offer">
+                    <h3>Oil on canvas</h3>
+                    <p>An original painting on canvas, signed by the artist.</p>
+                </div>
+                <div class="offer">
+                    <h3>Portrait</h3>
+                    <p>A personal portrait from your own photos, digital or oil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process -->
+        <div class="section">
+            <h2>How it works</h2>
+            <ol class="steps">
+                <li><span><b>Write to us.</b> Tell us what you have in mind: subject, size, medium, colours and where it will hang.</span></li>
+                <li><span><b>Proposal.</b> You receive a private proposal by email with terms, a timeline and a first sketch or reference board.</span></li>
+                <li><span><b>Deposit.</b> A deposit confirms your place and work begins.</span></li>
+                <li><span><b>Creation.</b> You see progress along the way, with up to 2 rounds of changes.</span></li>
+                <li><span><b>Delivery.</b> After the final payment the file is sent, or the canvas is packed and shipped.</span></li>
+            </ol>
+        </div>
+
+        <!-- Examples -->
+        <div class="section" style="max-width: none;">
+            <h2>Previous work</h2>
+            <div class="product-grid">
+                <div class="product-item">
+                    <div class="image-container">
+                        <img src="./src/Self Portrait.jpg" alt="Self-portrait, digital paint">
+                    </div>
+                    <div class="product-info">
+                        <span>"Me" - Self-portrait. Digital paint.</span>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="image-container">
+                        <img src="./src/Untitled - VI.jpeg" alt="Untitled VI, oil on canvas">
+                    </div>
+                    <div class="product-info">
+                        <span>"Untitled VI" - Oil on canvas.</span>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="image-container">
+                        <img src="./src/Untitled-II.jpg" alt="Untitled II, digital art">
+                    </div>
+                    <div class="product-info">
+                        <span>"Untitled II" - Digital art.</span>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="image-container">
+                        <img src="./src/Lost in RED.JPG" alt="Lost in red">
+                    </div>
+                    <div class="product-info">
+                        <span>"Lost in red" - From "Lost in".</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="section">
+            <h2>Terms</h2>
+            <!-- TODO: all values in brackets are placeholders to confirm -->
+            <ul class="terms">
+                <li>Typical turnaround is 4-8 weeks, depending on size and medium.</li>
+                <li>The deposit is non-refundable once work has started.</li>
+                <li>Shipping costs are quoted separately and paid by the client.</li>
+                <li>The artist keeps the copyright and may show the work in portfolio and on social media, unless agreed otherwise.</li>
+                <li>Prints or reproductions of a commissioned piece need the artist's permission.</li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="section">
+            <h2>Start a commission</h2>
+            <p>Commissions are taken by email only, and pricing is shared privately on request.</p>
+            <p>Send a short description of your idea, the size and medium you'd like, and any reference images.</p>
+            <p>Email: asaintclairslatte@outlook.com</p>
+            <a class="button" href="mailto:a.saintclair@outlook.com">Request a commission</a>
+        </div>
+
+        <div class="footer-links">
+            <p>© SaintClairStudios 2026</p>
+        </div>
+    </main>
+
+</body>
+</html>
